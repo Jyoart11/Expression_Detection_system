@@ -80,10 +80,11 @@ def draw_face(img: np.ndarray, box: tuple[int, int, int, int], label: str, score
     """Draw the face box and a filled label tag in the emotion's colour (img is RGB)."""
     x1, y1, x2, y2 = box
     color = hex_to_rgb(EMOTION_COLORS[label][0])
-    t = max(2, img.shape[1] // 250)
+    long_side = max(img.shape[:2])
+    t = max(2, long_side // 250)
     cv2.rectangle(img, (x1, y1), (x2, y2), color, t, cv2.LINE_AA)
     text = f"{label} {score:.0%}"
-    scale = max(0.55, img.shape[1] / 1100)
+    scale = max(0.55, long_side / 1100)
     (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, scale, 1)
     pad = int(th * 0.5)
     top = y1 - th - 2 * pad if y1 - th - 2 * pad > 0 else y1
