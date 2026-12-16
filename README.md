@@ -10,6 +10,7 @@ An end-to-end computer vision pipeline that recognises **8 facial expressions** 
 - **Honest evaluation:** reports top-1 accuracy alongside mAP, because mAP flatters a whole-image task (see [Findings](#key-findings))
 - **Trained on a CPU-only laptop:** 7 epochs at 320 px. The [write-up](docs/YOLO26_Expression_Recognition_Demo.pdf) explains each compute trade-off
 - **Ready to run:** trained weights are in [`weights/best.pt`](weights/best.pt) (5.4 MB)
+- **Deployed web app:** a two-stage pipeline (YuNet face detector, then expression model) exported to ONNX. It runs without PyTorch in about 300 MB of RAM on a free Render instance
 
 ## Results
 
@@ -52,6 +53,9 @@ Validation mAP@50 rose from 0.31 to 0.50 over 6 epochs. Training loss is still f
 ## Project structure
 
 ```
+├── app.py                    # Gradio web demo (face detection + ONNX expression model)
+├── render.yaml               # Render deployment blueprint
+├── requirements-app.txt      # lightweight web-app dependencies (no PyTorch)
 ├── data.yaml                 # dataset config (8 classes)
 ├── scripts/
 │   ├── check_dataset.py      # label/image pairing, class balance, box geometry
@@ -59,7 +63,7 @@ Validation mAP@50 rose from 0.31 to 0.50 over 6 epochs. Training loss is still f
 │   ├── evaluate.py           # test-split mAP + top-1 accuracy from confusion matrix
 │   ├── webcam_demo.py        # real-time inference (webcam / video / image)
 │   └── plot_results.py       # training curves from results.csv
-├── weights/best.pt           # trained model (epoch 6)
+├── weights/                  # best.pt (trained, epoch 6), best.onnx (export), YuNet face detector
 ├── results/                  # metrics CSVs, run configs, evaluation plots
 ├── assets/                   # figures used in this README
 └── docs/                     # technical walkthrough (PDF)
@@ -77,6 +81,15 @@ pip install -r requirements.txt
 # live webcam demo with the trained weights (no dataset needed)
 python scripts/webcam_demo.py
 ```
+
+### Run the web app locally
+
+```bash
+pip install -r requirements-app.txt
+python app.py          # open http://127.0.0.1:7860
+```
+
+To deploy your own copy, go to Render and choose **New → Blueprint**, then select this repo. [`render.yaml`](render.yaml) configures the rest.
 
 ### Reproduce training
 

@@ -1,0 +1,5 @@
+# Lightweight runtime for the web demo (no PyTorch). Training uses requirements.txt.
+gradio==6.33.1
+onnxruntime==1.32.0
+opencv-python-headless==5.0.0.93
+numpy

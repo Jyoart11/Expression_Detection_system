@@ -1,0 +1,18 @@
+# Render Blueprint: deploys the Gradio web demo (app.py) as a free web service.
+# Render dashboard -> New -> Blueprint -> select this repo -> Apply.
+services:
+  - type: web
+    name: expression-detection
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-app.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: HOST
+        value: 0.0.0.0
+      - key: GRADIO_ANALYTICS_ENABLED
+        value: "False"
