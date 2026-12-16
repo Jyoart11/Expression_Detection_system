@@ -1,5 +1,15 @@
 # Facial Expression Recognition with YOLO26
 
+<p align="center">
+  <a href="https://expression-detection-9hsd.onrender.com">
+    <img src="https://img.shields.io/badge/🚀_Try_the_Live_Demo-expression--detection--9hsd.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=white" alt="Try the live demo">
+  </a>
+</p>
+
+> **👉 [Live demo: https://expression-detection-9hsd.onrender.com](https://expression-detection-9hsd.onrender.com)**
+> Open the link, take a webcam photo or upload a picture, and the app detects the face and predicts its expression.
+> *It runs on Render's free tier, so the first load after a period with no visitors can take about 30–60 seconds while the server wakes up.*
+
 An end-to-end computer vision pipeline that recognises **8 facial expressions** (Anger, Contempt, Disgust, Fear, Happy, Neutral, Sad, Surprise). It covers dataset validation, transfer learning, held-out evaluation and **real-time webcam inference**. The model is a **YOLO26n** detector fine-tuned on a 25k-image AffectNet export.
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Ultralytics](https://img.shields.io/badge/Ultralytics-8.4-purple) ![PyTorch](https://img.shields.io/badge/PyTorch-2.14-orange) ![License](https://img.shields.io/badge/code-MIT-green)
@@ -10,7 +20,7 @@ An end-to-end computer vision pipeline that recognises **8 facial expressions** 
 - **Honest evaluation:** reports top-1 accuracy alongside mAP, because mAP flatters a whole-image task (see [Findings](#key-findings))
 - **Trained on a CPU-only laptop:** 7 epochs at 320 px. The [write-up](docs/YOLO26_Expression_Recognition_Demo.pdf) explains each compute trade-off
 - **Ready to run:** trained weights are in [`weights/best.pt`](weights/best.pt) (5.4 MB)
-- **Deployed web app:** a two-stage pipeline (YuNet face detector, then expression model) exported to ONNX. It runs without PyTorch in about 300 MB of RAM on a free Render instance
+- **[Deployed web app](https://expression-detection-9hsd.onrender.com):** a two-stage pipeline (YuNet face detector, then expression model) exported to ONNX. It runs without PyTorch in about 300 MB of RAM on a free Render instance
 
 ## Results
 
@@ -83,6 +93,8 @@ python scripts/webcam_demo.py
 ```
 
 ### Run the web app locally
+
+A hosted version is live at **https://expression-detection-9hsd.onrender.com**. To run it on your own machine:
 
 ```bash
 pip install -r requirements-app.txt
