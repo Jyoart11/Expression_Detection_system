@@ -1,0 +1,29 @@
+# Python / environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dataset (AffectNet licence does not allow redistribution - see README)
+train/
+valid/
+test/
+*.cache
+
+# Training outputs (curated copies live in results/ and weights/)
+runs/
+
+# Base weights are downloaded automatically by Ultralytics
+/yolo26n.pt
+
+# Media / OS
+*.avi
+*.mp4
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Roboflow export boilerplate
+README.roboflow.txt
+/YOLO26_Expression_Recognition_Demo.pdf
