@@ -10,6 +10,14 @@
 > Open the link, take a webcam photo or upload a picture, and the app detects the face and predicts its expression.
 > *It runs on Render's free tier, so the first load after a period with no visitors can take about 30–60 seconds while the server wakes up.*
 
+<p align="center">
+  <a href="https://expression-detection-9hsd.onrender.com">
+    <img src="assets/demo_screenshot.png" alt="Screenshot of the live demo: a photo of a smiling woman is detected as Happy at 92%, with a colour-coded score bar for each of the 8 expressions" width="900">
+  </a>
+  <br>
+  <sub>The live web app. Each expression has its own colour, used in the key, the score bars and the face box. Demo photo: <a href="https://commons.wikimedia.org/wiki/File:Smiling_woman_with_a_phone_(Unsplash).jpg">Wikimedia Commons</a>, CC0.</sub>
+</p>
+
 An end-to-end computer vision pipeline that recognises **8 facial expressions** (Anger, Contempt, Disgust, Fear, Happy, Neutral, Sad, Surprise). It covers dataset validation, transfer learning, held-out evaluation and **real-time webcam inference**. The model is a **YOLO26n** detector fine-tuned on a 25k-image AffectNet export.
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Ultralytics](https://img.shields.io/badge/Ultralytics-8.4-purple) ![PyTorch](https://img.shields.io/badge/PyTorch-2.14-orange) ![License](https://img.shields.io/badge/code-MIT-green)
